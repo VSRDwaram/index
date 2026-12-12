@@ -36,7 +36,7 @@ h1,h2{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.05}
 #snd.on{display:flex}
 #snd:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style>
-<audio id="bgm" src="audio/music.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
 <button id="snd" type="button" aria-pressed="false">♪ Music on</button>
 <canvas id="fx"></canvas>
 
@@ -167,7 +167,7 @@ h1,h2{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.05}
 
 <script>
 {
-const photos=['img/photo1.jpg','img/photo2.jpg'];
+const photos=['photo1.jpg','photo2.jpg'];
 const alts=['Sivajyothi receiving her degree on stage','Sivajyothi shaking hands at her graduation ceremony'];
 // two identical halves for a seamless loop
 const one=[0,1,0,1].map(i=>`<img src="${photos[i]}" alt="${alts[i]}">`).join('');
