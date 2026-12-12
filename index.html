@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Congratulations Sivajyothi</title>
+<meta name="claude:search" content="A celebration page congratulating Sivajyothi on graduating with an MSc in AI and ML from the University of Birmingham. Visitors press one gold button to reveal a congratulations message with confetti and fireworks while background music plays on a loop and two graduation photos scroll past endlessly; a corner button turns the music on or off. Below, cards and a family letter tell the story of her journey and sacrifices. Deep claret and gold styling, like a graduation card or greeting e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#4a0d1f;--deep:#2b0612;--gold:#f2c14e;--gold2:#ffe08a;--ink:#fff6ea;--soft:#f3d9c9}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#7a1530 0%,var(--bg) 40%,var(--deep) 100%) fixed;background-color:var(--deep);color:var(--ink);font:clamp(16px,1.1vw + 12px,18px)/1.6 Outfit,system-ui,sans-serif;overflow-x:clip;min-height:100vh;min-height:100svh}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.05}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#intro{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));position:relative;z-index:2;transition:opacity .7s,transform .7s}
+#intro.gone{opacity:0;transform:scale(.92);pointer-events:none;position:absolute;inset:0}
+.cap{width:clamp(80px,22vw,120px);height:auto;margin:0 auto 18px;display:block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+#intro p{color:var(--soft);margin:0 auto 30px;max-width:34ch}
+#intro h2{font-size:clamp(30px,6vw,48px);color:var(--ink);margin-bottom:12px}
+#go{font:600 clamp(17px,2vw,20px) Outfit,sans-serif;color:var(--deep);background:linear-gradient(180deg,var(--gold2),var(--gold));border:0;border-radius:999px;padding:18px 42px;min-height:56px;cursor:pointer;box-shadow:0 0 0 0 rgba(242,193,78,.6),0 10px 30px rgba(0,0,0,.35);animation:pulse 2s infinite}
+#go:hover{transform:translateY(-2px)}
+#go:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(242,193,78,0),0 10px 30px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 0 rgba(242,193,78,0),0 10px 30px rgba(0,0,0,.35)}}
+</style>
+<style>
+#snd{position:fixed;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));z-index:10;display:none;align-items:center;gap:8px;font:600 15px Outfit,sans-serif;color:var(--deep);background:var(--gold);border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#snd.on{display:flex}
+#snd:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<audio id="bgm" src="audio/music.mp3" loop preload="auto"></audio>
+<button id="snd" type="button" aria-pressed="false">♪ Music on</button>
+<canvas id="fx"></canvas>
+
+<section id="intro">
+  <div>
+    <svg class="cap" viewBox="0 0 120 90" aria-hidden="true">
+      <polygon points="60,6 116,30 60,54 4,30" fill="#140308" stroke="#f2c14e" stroke-width="2"/>
+      <path d="M28 41v22c0 8 64 8 64 0V41L60 54z" fill="#140308" stroke="#f2c14e" stroke-width="2"/>
+      <path d="M60 30l40 10v26" stroke="#f2c14e" stroke-width="3" fill="none"/>
+      <circle cx="100" cy="70" r="6" fill="#f2c14e"/>
+    </svg>
+    <h2>Someone special has news</h2>
+    <p>A little surprise for Sivajyothi. Turn your sound on and press the button.</p>
+    <button id="go" type="button">Open the surprise</button>
+  </div>
+</section>
+
+<style>
+#party{display:none;position:relative;z-index:3;min-height:100vh;min-height:100svh;flex-direction:column;justify-content:center;padding:calc(64px + env(safe-area-inset-top)) 0 32px;gap:clamp(18px,4vh,34px)}
+#party.on{display:flex}
+.msg{text-align:center;padding:0 20px}
+.msg .small{display:inline-block;color:var(--gold);font-weight:600;font-size:clamp(14px,1.6vw,17px);margin-bottom:10px;opacity:0;animation:rise .8s .2s forwards}
+.msg h1{font-size:clamp(38px,10vw,96px);font-weight:800;background:linear-gradient(90deg,var(--gold2),var(--gold),#fff3c4,var(--gold));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .9s cubic-bezier(.2,1.6,.4,1) forwards,shine 4s linear infinite;transform:scale(.3);opacity:0;padding-bottom:.08em}
+.msg .name{font-family:Fraunces,Georgia,serif;font-size:clamp(32px,7vw,66px);color:var(--ink);margin:6px 0 10px;opacity:0;animation:rise .8s .6s forwards}
+.msg .deg{font-size:clamp(16px,2.2vw,22px);color:var(--soft);max-width:44ch;margin:0 auto;opacity:0;animation:rise .8s .9s forwards}
+.msg .deg b{color:var(--gold)}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:300% 0}}
+
+.strip{overflow:hidden;width:100%;padding:12px 0;opacity:0;animation:rise 1s 1.2s forwards;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.track{display:flex;gap:clamp(12px,2vw,22px);width:max-content;animation:slide 26s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.track img{height:clamp(130px,min(42vw,34vh),340px);width:auto;max-width:none;border-radius:clamp(10px,1.5vw,16px);border:3px solid var(--gold);box-shadow:0 14px 40px rgba(0,0,0,.45);display:block}
+@keyframes slide{to{transform:translateX(calc(-50% - clamp(6px,1vw,11px)))}}
+@media (max-height:500px) and (orientation:landscape){#party{padding-top:60px}.msg .deg{display:none}}
+
+.wish{text-align:center;padding:0 20px;color:var(--soft);font-size:clamp(16px,1.6vw,18px);max-width:680px;margin:0 auto;opacity:0;animation:rise 1s 1.6s forwards}
+.again{display:block;margin:6px auto 0;font:600 16px Outfit,sans-serif;color:var(--gold);background:transparent;border:2px solid var(--gold);border-radius:999px;padding:12px 28px;min-height:48px;cursor:pointer;opacity:0;animation:rise 1s 2s forwards}
+.again:focus-visible{outline:3px solid #fff;outline-offset:4px}
+</style>
+
+<section id="party" aria-live="polite">
+  <div class="msg">
+    <span class="small">University of Birmingham · Class of 2026</span>
+    <h1>Congratulations!</h1>
+    <div class="name">Sivajyothi</div>
+    <p class="deg">On graduating with your <b>MSc in Artificial Intelligence &amp; Machine Learning</b>. All the late nights, the hard work and the courage paid off. We are so proud of you!</p>
+  </div>
+
+  <div class="strip">
+    <div class="track" id="track"></div>
+  </div>
+
+  <p class="wish">Here's to every dream you chase next. The future is yours! 🎓</p>
+</section>
+
+<style>
+#story{display:none;position:relative;z-index:3;padding:clamp(24px,5vh,40px) clamp(16px,4vw,24px) calc(clamp(48px,9vh,80px) + env(safe-area-inset-bottom));max-width:1100px;margin:0 auto}
+#story.on{display:block}
+#story h2{text-align:center;font-size:clamp(32px,5.5vw,50px);color:var(--gold);margin-bottom:10px}
+#story .lead{text-align:center;color:var(--soft);max-width:640px;margin:0 auto clamp(26px,5vw,40px)}
+.first{text-align:center;margin:0 auto clamp(28px,5vw,46px);max-width:760px;padding:clamp(24px,4vw,34px) clamp(18px,4vw,28px);border-radius:24px;background:linear-gradient(135deg,rgba(242,193,78,.18),rgba(242,193,78,.05));border:2px solid var(--gold)}
+.first .big{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,5vw,46px);font-weight:800;color:var(--gold2);line-height:1.1}
+.first p{margin:12px 0 0;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(14px,2vw,20px)}
+.card{background:rgba(20,3,8,.45);border:1px solid rgba(242,193,78,.35);border-radius:20px;padding:clamp(20px,3vw,26px) clamp(18px,3vw,24px)}
+.card h3{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,2.4vw,24px);color:var(--gold);margin:0 0 8px;line-height:1.15}
+.card p{margin:0;color:var(--soft)}
+.letter{margin:clamp(32px,6vw,50px) auto 0;max-width:760px;background:#fff6ea;color:#3a0a18;border-radius:clamp(16px,2vw,24px);padding:clamp(24px,5vw,40px) clamp(20px,5vw,48px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.letter h3{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,4vw,34px);margin:0 0 14px;color:#7a1530}
+.letter p{margin:0 0 14px;font-size:clamp(16px,1.4vw,17px)}
+.letter .amma{font-family:Fraunces,Georgia,serif;font-size:clamp(18px,2.4vw,22px);color:#7a1530;border-left:4px solid var(--gold);padding-left:14px;margin:20px 0}
+.letter .sign{text-align:right;font-weight:600;margin:20px 0 0}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+.again{display:block;margin:clamp(28px,5vw,40px) auto 0;font:600 16px Outfit,sans-serif;color:var(--gold);background:transparent;border:2px solid var(--gold);border-radius:999px;padding:12px 28px;min-height:48px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+
+<section id="story">
+  <h2>The story behind this degree</h2>
+  <p class="lead">This scroll in your hand is not just paper. It carries tears, prayers, sacrifices and a family's dream.</p>
+
+  <div class="first reveal">
+    <div class="big">The first in our bloodline</div>
+    <p>You are the first person in our family's bloodline to earn a Master's degree. You didn't just walk a path, you made one for everyone who comes after you.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card reveal">
+      <h3>Through the tears</h3>
+      <p>You cried, you broke down, and you faced situations no one should have to face. And still, every single time, you stood back up. That strength is your real degree.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Every sleepless night</h3>
+      <p>The late nights over code and dissertations, the exams, the deadlines far from home. Every hour you gave up for sleep is shining on that stage today.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Every sacrifice counted</h3>
+      <p>This result was built on many sacrifices, yours and your family's. None of them went to waste. Today they all turned into this moment.</p>
+    </div>
+    <div class="card reveal">
+      <h3>A slipper shot to every doubter</h3>
+      <p>To everyone who kept poking and asking why so much money was spent on an MS: here is the answer, in a graduation gown, with a degree in hand. No words needed.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Amma's dream, fulfilled</h3>
+      <p>This was never only your dream. It was the dream of Hemalatha, and you made it come true. There is no bigger gift a daughter can give her mother.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Grateful to each other</h3>
+      <p>Your parents gave you wings, and you gave them pride. You and your parents will be grateful to each other for this whole life.</p>
+    </div>
+  </div>
+
+  <div class="letter reveal">
+    <h3>Dear Sivajyothi,</h3>
+    <p>Watching you walk across that stage in Birmingham, holding your MSc in Artificial Intelligence &amp; Machine Learning, felt like watching every hard day of the last few years finally make sense.</p>
+    <p>You went to a new country, carried a whole family's hopes on your shoulders, and kept going even when it hurt. You proved that hard work and courage can answer every question, every doubt and every taunt.</p>
+    <p class="amma">"This is not just your victory. It is Amma's dream, standing tall in a graduation gown."</p>
+    <p>Never forget how far you have come. Keep that smile, keep that fire, and keep dreaming bigger. The whole family is proud of you, today and always.</p>
+    <p class="sign">With all our love,<br>Your family ❤️</p>
+  </div>
+
+  <button class="again" id="again" type="button">Celebrate again</button>
+</section>
+
+<script>
+{
+const photos=['img/photo1.jpg','img/photo2.jpg'];
+const alts=['Sivajyothi receiving her degree on stage','Sivajyothi shaking hands at her graduation ceremony'];
+// two identical halves for a seamless loop
+const one=[0,1,0,1].map(i=>`<img src="${photos[i]}" alt="${alts[i]}">`).join('');
+document.getElementById('track').innerHTML=one+one;
+
+const cv=document.getElementById('fx'),ctx=cv.getContext('2d');
+let W,H,parts=[],rockets=[],running=false,t0=0;
+const dpr=Math.min(window.devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+const cols=['#f2c14e','#ffe08a','#ffffff','#e63950','#ff8fa3','#7fd1ff','#9b5de5','#00c49a'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scale=()=>Math.max(.5,Math.min(1,W/1200));
+
+function confetti(n,x,y,spread){
+  n=Math.round(n*scale());
+  for(let i=0;i<n;i++){
+    const a=-Math.PI/2+(Math.random()-.5)*spread,s=6+Math.random()*10;
+    parts.push({k:'c',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,w:6+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],life:260});
+  }
+}
+function rain(n){for(let i=0;i<n;i++)parts.push({k:'c',x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,w:6+Math.random()*5,h:8+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.2,c:cols[i%cols.length],life:400})}
+function rocket(){rockets.push({x:W*(.15+Math.random()*.7),y:H,vy:-(H/80+Math.random()*4),ty:H*(.12+Math.random()*.3),c:cols[Math.floor(Math.random()*cols.length)]})}
+function burst(x,y,c){
+  const n=Math.round(70*scale()),sp=1+scale();
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,s=(1+Math.random()*2.5)*sp;parts.push({k:'s',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c:Math.random()<.3?'#fff':c,life:70+Math.random()*30})}
+}
+function frame(now){
+  ctx.clearRect(0,0,W,H);
+  const el=now-t0;
+  if(el<9000&&Math.random()<.05)rocket();
+  if(el>9000&&el<60000&&Math.random()<.012)rocket();
+  if(el<60000&&Math.random()<.25*scale())rain(1);
+  for(let i=rockets.length-1;i>=0;i--){
+    const r=rockets[i];r.y+=r.vy;
+    ctx.fillStyle=r.c;ctx.beginPath();ctx.arc(r.x,r.y,3,0,7);ctx.fill();
+    ctx.fillStyle='rgba(255,224,138,.35)';ctx.fillRect(r.x-1,r.y,2,18);
+    if(r.y<=r.ty){burst(r.x,r.y,r.c);rockets.splice(i,1)}
+  }
+  for(let i=parts.length-1;i>=0;i--){
+    const p=parts[i];p.life--;
+    if(p.k==='c'){p.vx*=.99;p.vy=p.vy*.99+.18;p.x+=p.vx+Math.sin(p.life/12)*.6;p.y+=p.vy;p.r+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));ctx.restore()}
+    else{p.vx*=.97;p.vy=p.vy*.97+.05;p.x+=p.vx;p.y+=p.vy;ctx.globalAlpha=Math.max(p.life/90,0);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,7);ctx.fill();ctx.globalAlpha=1}
+    if(p.life<=0||p.y>H+40)parts.splice(i,1);
+  }
+  if(parts.length||rockets.length||el<60000)requestAnimationFrame(frame);else running=false;
+}
+function celebrate(){
+  t0=performance.now();
+  if(reduce)return;
+  confetti(140,W*.1,H,1.2);confetti(140,W*.9,H,1.2);confetti(120,W/2,H*.45,Math.PI*2);
+  for(let i=0;i<4;i++)setTimeout(rocket,i*250);
+  if(!running){running=true;requestAnimationFrame(frame)}
+}
+function cheer(){
+  try{
+    const A=new (window.AudioContext||window.webkitAudioContext)();
+    [523,659,784,1047].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,A.currentTime+i*.12);g.gain.linearRampToValueAtTime(.15,A.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+i*.12+.6);o.connect(g).connect(A.destination);o.start(A.currentTime+i*.12);o.stop(A.currentTime+i*.12+.7)});
+  }catch(e){}
+}
+const bgm=document.getElementById('bgm'),snd=document.getElementById('snd');
+bgm.volume=.8;
+function label(){const on=!bgm.paused;snd.textContent=on?'♪ Music on':'♪ Music off';snd.setAttribute('aria-pressed',String(on))}
+function playMusic(){const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}
+bgm.addEventListener('play',label);bgm.addEventListener('pause',label);
+// safety net: restart if a browser ever stops the loop
+bgm.addEventListener('ended',()=>{bgm.currentTime=0;playMusic()});
+snd.addEventListener('click',()=>{bgm.paused?playMusic():bgm.pause()});
+document.getElementById('go').addEventListener('click',()=>{
+  document.getElementById('intro').classList.add('gone');
+  document.getElementById('party').classList.add('on');
+  document.getElementById('story').classList.add('on');
+  snd.classList.add('on');
+  scrollTo(0,0);
+  playMusic();celebrate();
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('again').addEventListener('click',()=>{if(bgm.paused)playMusic();scrollTo({top:0,behavior:'smooth'});celebrate()});
+}
+</script>
+</body>
+</html>
